@@ -1,0 +1,1018 @@
+/* style.css - Premium Glassmorphic Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* Colors */
+  --bg-dark: #090d16;
+  --bg-darker: #05070c;
+  --panel-bg: rgba(17, 25, 40, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --color-primary: #ef4444; /* Acid Red */
+  --color-primary-glow: rgba(239, 68, 68, 0.4);
+  --color-success: #10b981; /* Healthy Green */
+  --color-success-glow: rgba(16, 185, 129, 0.4);
+  --color-info: #3b82f6; /* Alkaline/Base Blue */
+  --color-info-glow: rgba(59, 130, 246, 0.4);
+  --color-warning: #f59e0b; /* Yellow Warning */
+  
+  --color-eq-arrow-active: #facc15;
+  
+  /* Layout sizes */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Pretendard', 'Outfit', -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.08) 0px, transparent 50%);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* App Wrapper */
+#app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border: 4px solid transparent;
+  transition: border-color 0.4s ease;
+}
+
+#app-container.warning-acidosis {
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: flash-acid 2s infinite ease-in-out;
+}
+
+#app-container.warning-alkalosis {
+  border-color: rgba(59, 130, 246, 0.3);
+  animation: flash-alkali 2s infinite ease-in-out;
+}
+
+@keyframes flash-acid {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.15); }
+  50% { border-color: rgba(239, 68, 68, 0.4); box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.1); }
+}
+@keyframes flash-alkali {
+  0%, 100% { border-color: rgba(59, 130, 246, 0.15); }
+  50% { border-color: rgba(59, 130, 246, 0.4); box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.1); }
+}
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+h2 { font-size: 24px; margin-bottom: 6px; }
+h3 { font-size: 18px; margin-bottom: 4px; }
+h4 { font-size: 15px; margin-bottom: 8px; color: var(--text-primary); border-left: 3px solid var(--color-info); padding-left: 8px; }
+
+/* GNB Bar */
+.gnb {
+  background: rgba(10, 15, 30, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border);
+  height: 65px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.gnb-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #3b82f6, #ef4444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex;
+  gap: var(--spacing-md);
+}
+.nav-pill {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-pill:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+.nav-pill.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Hero */
+.hero-section {
+  padding: 24px 0 12px 0;
+  text-align: center;
+}
+.hero-section p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* Views switcher */
+.tab-content {
+  display: none;
+}
+.tab-content.active-view {
+  display: block;
+  animation: fadeIn 0.4s ease-out;
+}
+.hidden-view {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Simulation Grid Dashboard */
+.simulation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Glass Panels */
+.dashboard-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: var(--spacing-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.panel-full {
+  grid-column: 1 / -1;
+}
+
+.panel-left {
+  grid-column: 1 / 2;
+}
+
+.panel-right {
+  grid-column: 2 / 3;
+}
+
+.panel-title h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.panel-title p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Status Header */
+.panel-header-simple {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.status-badge.normal {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-badge.danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Upper Panel layout */
+.upper-eq-gauge-container {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+/* Chemical Equation Card */
+.reaction-equation-card {
+  background: rgba(5, 7, 12, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.reaction-formula {
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.reaction-formula .chemical {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  transition: all 0.4s ease;
+}
+
+.reaction-arrows {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.8;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0 4px;
+}
+
+.reaction-arrows .arrow {
+  transition: all 0.3s ease;
+  color: var(--text-muted);
+}
+
+.reaction-arrows .arrow.active {
+  color: var(--color-eq-arrow-active);
+  text-shadow: 0 0 8px var(--color-eq-arrow-active);
+}
+
+.reaction-direction-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+/* Gauge Component (Radial) */
+.gauge-card {
+  display: flex;
+  justify-content: center;
+}
+
+.gauge {
+  width: 260px;
+  position: relative;
+}
+
+.gauge-body {
+  width: 100%;
+  height: 130px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top-left-radius: 130px;
+  border-top-right-radius: 130px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+}
+
+.gauge-fill {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: inherit;
+  height: 100%;
+  background: linear-gradient(to right, var(--color-primary), var(--color-success) 45%, var(--color-success) 55%, var(--color-info));
+  transform-origin: center top;
+  transform: rotate(0.25turn); /* Neutral pH = 7.4 */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-cover {
+  width: 190px;
+  height: 95px;
+  background: #0b111e;
+  border-top-left-radius: 95px;
+  border-top-right-radius: 95px;
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+}
+
+.ph-value {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.ph-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.gauge-markers {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  margin-top: 6px;
+}
+
+.gauge-markers span {
+  position: absolute;
+  font-size: 10px;
+  color: var(--text-secondary);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Micro simulation vessel */
+.blood-vessel {
+  position: relative;
+  height: 220px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #300204 0%, #150001 100%);
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 1.5px solid rgba(239, 68, 68, 0.15);
+}
+
+.plasma-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.015),
+    rgba(255, 255, 255, 0.015) 15px,
+    transparent 15px,
+    transparent 30px
+  );
+  pointer-events: none;
+  animation: flowPlasma 12s linear infinite;
+}
+
+@keyframes flowPlasma {
+  from { background-position: 0 0; }
+  to { background-position: 500px 0; }
+}
+
+/* Red Blood Cells SVGs styling */
+.rbc {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  transform-style: preserve-3d;
+}
+
+/* Floating water arrows near cells */
+.water-arrow {
+  position: absolute;
+  font-size: 11px;
+  font-weight: bold;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  animation: arrowFade 1.5s infinite linear;
+}
+
+@keyframes arrowFade {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  50% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.9); }
+}
+
+/* Molecule particle styles */
+.molecule-particle {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+  transition: opacity 0.8s ease;
+}
+
+.explainer-box {
+  background: rgba(5, 7, 12, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* Homeostasis Section */
+.homeostasis-container {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.human-body-wrapper {
+  position: relative;
+  width: 100px;
+  height: 250px;
+}
+
+.human-body {
+  width: 100%;
+  height: 100%;
+}
+
+.body-silhouette {
+  fill: #1e293b;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1.5;
+  transition: stroke 0.3s, fill 0.3s;
+}
+
+/* Glowing organs */
+.body-organ {
+  fill-opacity: 0.15;
+  stroke-width: 2;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.body-organ.brain {
+  fill: #f59e0b;
+  stroke: #f59e0b;
+}
+
+.body-organ.lung {
+  fill: #3b82f6;
+  stroke: #3b82f6;
+  transform-origin: center;
+}
+
+.body-organ.heart {
+  fill: #ef4444;
+  stroke: #ef4444;
+}
+
+.body-organ.kidney {
+  fill: #10b981;
+  stroke: #10b981;
+}
+
+.body-organ.bladder {
+  fill: #10b981;
+  stroke: #10b981;
+}
+
+/* Pulse / Breathing Animations */
+.active-organ {
+  fill-opacity: 0.5 !important;
+}
+
+/* Breathing */
+.lung.left { transform-origin: 100px 130px; }
+.lung.right { transform-origin: 140px 130px; }
+
+.body-organ.lung.breathe-normal {
+  animation: breathe-normal-anim 4s infinite ease-in-out;
+}
+.body-organ.lung.breathe-fast {
+  animation: breathe-fast-anim 1.2s infinite ease-in-out;
+}
+.body-organ.lung.breathe-slow {
+  animation: breathe-slow-anim 8s infinite ease-in-out;
+}
+
+@keyframes breathe-normal-anim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); fill-opacity: 0.35; }
+}
+
+@keyframes breathe-fast-anim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); fill-opacity: 0.6; stroke-width: 2.5; }
+}
+
+@keyframes breathe-slow-anim {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); fill-opacity: 0.2; }
+}
+
+/* Heart pulsation */
+.body-organ.heart.pulsing {
+  animation: heartPulse 1s infinite ease-in-out;
+}
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); transform-origin: 120px 130px; }
+  50% { transform: scale(1.12); transform-origin: 120px 130px; fill-opacity: 0.45; }
+}
+
+/* Kidney glow */
+.body-organ.kidney.filtering {
+  animation: filterKidney 1s infinite alternate ease-in-out;
+}
+@keyframes filterKidney {
+  from { fill-opacity: 0.15; stroke-opacity: 0.4; }
+  to { fill-opacity: 0.7; stroke-opacity: 1; filter: drop-shadow(0 0 5px #10b981); }
+}
+
+/* Gas and Urine particles animation */
+.breath-anchor {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px; height: 1px;
+}
+
+.co2-gas-bubble {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-info);
+  pointer-events: none;
+  animation: bubbleCO2 1.8s forwards ease-out;
+}
+
+@keyframes bubbleCO2 {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translate(var(--cx), var(--cy)) scale(1.1); opacity: 0; }
+}
+
+.urine-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-eq-arrow-active);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 2px var(--color-eq-arrow-active));
+}
+
+/* Symptom panel styling */
+.symptom-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.organ-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(5, 7, 12, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+}
+
+.organ-status-card:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.organ-icon {
+  font-size: 20px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.status-info strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.status-info p {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Controls style */
+.controls-card {
+  padding: 20px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.control-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-subtext {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.intake-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+
+.food-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+}
+
+.food-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.food-btn.acid:hover { border-color: var(--color-primary); box-shadow: 0 0 10px rgba(239, 68, 68, 0.25); }
+.food-btn.salt:hover { border-color: var(--color-warning); box-shadow: 0 0 10px rgba(245, 158, 11, 0.25); }
+.food-btn.water:hover { border-color: var(--color-info); box-shadow: 0 0 10px rgba(59, 130, 246, 0.25); }
+.food-btn.antacid:hover { border-color: #a855f7; box-shadow: 0 0 10px rgba(168, 85, 247, 0.25); }
+
+.food-btn:active {
+  transform: translateY(0);
+}
+
+.food-btn .icon {
+  font-size: 20px;
+}
+
+/* CO₂ slider controls */
+.co2-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.co2-value-badge {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-info);
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(5, 7, 12, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.slider-lbl {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  flex-grow: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  -webkit-appearance: none;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  border: 2.5px solid var(--bg-dark);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background: var(--color-info);
+}
+
+.preset-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+
+.btn {
+  height: 38px;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-info);
+  color: white;
+}
+.btn-primary:hover {
+  background: #2563eb;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Theory Card */
+.theory-card, .quiz-card {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.theory-card h3, .quiz-card h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  border-bottom: 2.5px solid var(--text-primary);
+  padding-bottom: 8px;
+}
+
+.theory-section {
+  margin-bottom: 24px;
+}
+.theory-section h4 {
+  margin-bottom: 8px;
+}
+.theory-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-align: justify;
+}
+.theory-section ul {
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.theory-section li {
+  margin-bottom: 4px;
+}
+
+.theory-equation {
+  background: rgba(5, 7, 12, 0.4);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-eq-arrow-active);
+  font-size: 15px;
+  margin: 12px 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.theory-subcard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.theory-subcard h5 {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--color-info);
+}
+
+.theory-subcard p {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Quiz styling */
+.quiz-progress {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.quiz-question {
+  font-size: 16px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-option {
+  padding: 12px var(--spacing-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.quiz-option:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.quiz-option.selected {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: var(--color-info);
+  color: var(--color-info);
+  font-weight: 700;
+}
+
+.feedback-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.feedback-badge.correct {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.feedback-badge.incorrect {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.feedback-explanation {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: rgba(5, 7, 12, 0.3);
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--color-info);
+  margin-bottom: 12px;
+}
+
+.result-score {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-info);
+  margin: 16px 0;
+  text-align: center;
+}
+
+#quiz-result-comment {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* Floating emojis when eating */
+.floating-food-feedback {
+  position: absolute;
+  font-size: 32px;
+  pointer-events: none;
+  z-index: 60;
+  animation: fallDown 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+}
+
+@keyframes fallDown {
+  0% { transform: translateY(-40px) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(110px) scale(0.2) rotate(30deg); opacity: 0; }
+}
+
+/* Responsive adjust */
+@media (max-width: 900px) {
+  .simulation-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel-left, .panel-right {
+    grid-column: 1 / -1;
+  }
+  .upper-eq-gauge-container {
+    grid-template-columns: 1fr;
+  }
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}

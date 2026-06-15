@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>혈액 pH 및 삼투압 조절 항상성 시뮬레이터</title>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <header class="gnb">
+      <div class="container gnb-inner">
+        <h1 class="logo">BioSim</h1>
+        <nav class="nav-links">
+          <button class="nav-pill active" id="tab-sim">시뮬레이션</button>
+          <button class="nav-pill" id="tab-theory">개념 학습</button>
+          <button class="nav-pill" id="tab-quiz">퀴즈 풀기</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-section">
+        <h2>혈액 pH & 삼투압 조절 시뮬레이션</h2>
+        <p>음식 섭취와 호흡 조절을 통해 우리 몸의 혈액 pH 완충 작용 및 삼투압 유지 원리를 학습해 보세요.</p>
+      </section>
+
+      <!-- 1. Simulation View -->
+      <section id="view-sim" class="tab-content active-view">
+        <!-- Dashboard Grid -->
+        <div class="simulation-grid">
+          
+          <!-- Upper Panel: Equation & Gauge -->
+          <article class="dashboard-panel panel-full">
+            <div class="panel-header-simple">
+              <span class="status-badge normal" id="status-badge">정상</span>
+              <p id="status-message" class="status-message">혈액 pH가 정상 범위(7.35 ~ 7.45)를 유지하고 있습니다.</p>
+            </div>
+            
+            <div class="upper-eq-gauge-container">
+              <!-- Chemical reaction indicator -->
+              <div class="reaction-equation-card">
+                <div class="reaction-formula">
+                  <span id="eq-co2" class="chemical">CO₂ + H₂O</span>
+                  <div class="reaction-arrows">
+                    <span id="eq-arrow1-fwd" class="arrow fwd">→</span>
+                    <span id="eq-arrow1-bwd" class="arrow bwd">←</span>
+                  </div>
+                  <span id="eq-h2co3" class="chemical">H₂CO₃</span>
+                  <div class="reaction-arrows">
+                    <span id="eq-arrow2-fwd" class="arrow fwd">→</span>
+                    <span id="eq-arrow2-bwd" class="arrow bwd">←</span>
+                  </div>
+                  <span id="eq-h-hco3" class="chemical">H⁺ + HCO₃⁻</span>
+                </div>
+                <div class="reaction-direction-label" id="reaction-direction-label">
+                  동적 평형 상태 (정반응 속도 = 역반응 속도)
+                </div>
+              </div>
+              
+              <!-- Radial Dial pH Gauge -->
+              <div class="gauge-card">
+                <div class="gauge">
+                  <div class="gauge-body">
+                    <div class="gauge-fill" id="gauge-fill"></div>
+                    <div class="gauge-cover">
+                      <span class="ph-value" id="ph-value">7.40</span>
+                      <span class="ph-label">pH</span>
+                    </div>
+                  </div>
+                  <div class="gauge-markers">
+                    <span style="left: 0%">6.8 (산증 위험)</span>
+                    <span style="left: 45.8%">7.35</span>
+                    <span style="left: 50%">7.4</span>
+                    <span style="left: 54.2%">7.45</span>
+                    <span style="left: 100%">8.0 (알칼리증 위험)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Middle-Left Panel: Blood Vessel Visualizer -->
+          <article class="dashboard-panel panel-left">
+            <div class="panel-title">
+              <h3>🧪 혈관 미시 세계 시뮬레이터</h3>
+              <p>적혈구의 형태(삼투압)와 수소 이온 농도(pH)를 실시간으로 확인하세요.</p>
+            </div>
+            
+            <!-- Real-time Blood Vessel Container -->
+            <div class="blood-vessel" id="blood-vessel">
+              <div class="plasma-overlay"></div>
+              <!-- Floating/Drifting components will be appended here via JS -->
+            </div>
+
+            <!-- Solute State Explainer Box -->
+            <div id="solute-explainer" class="explainer-box">
+              <strong>적혈구 상태:</strong> <span id="rbc-state-text" style="color: var(--color-success);">정상 (등장액)</span>
+              <p id="rbc-state-desc" style="font-size: 13px; color: var(--color-text-muted);">혈액 속 용질의 농도가 정상적이며, 적혈구의 수분 출입이 평형을 이룹니다.</p>
+            </div>
+          </article>
+
+          <!-- Middle-Right Panel: Human Body Homeostasis Diagram -->
+          <article class="dashboard-panel panel-right">
+            <div class="panel-title">
+              <h3>👤 인체 항상성 조절 시스템</h3>
+              <p>pH 변화에 대응하여 호흡기계(폐)와 비뇨기계(신장)가 연동 작용합니다.</p>
+            </div>
+            
+            <div class="homeostasis-container">
+              <!-- Human Torso Graphic -->
+              <div class="human-body-wrapper">
+                <svg id="human-body-svg" class="human-body" viewBox="0 0 240 400" width="100%" height="100%">
+                  <!-- Filter for glowing effects -->
+                  <defs>
+                    <filter id="organ-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Human Torso Outline -->
+                  <path class="body-silhouette" d="M 120, 15
+                           C 100, 15 90, 27 90, 43
+                           C 90, 59 100, 71 120, 71
+                           C 140, 71 150, 59 150, 43
+                           C 150, 27 140, 15 120, 15 Z
+                           M 112, 70 L 112, 80 L 128, 80 L 128, 70 Z
+                           M 112, 80
+                           C 96, 80 65, 87 55, 97
+                           C 48, 103 45, 115 45, 135
+                           C 45, 150 48, 172 50, 195
+                           C 52, 218 54, 235 54, 260
+                           C 54, 280 57, 305 62, 335
+                           C 67, 345 78, 355 120, 355
+                           C 162, 355 173, 345 178, 335
+                           C 183, 305 186, 280 186, 260
+                           C 186, 235 188, 218 190, 195
+                           C 192, 172 195, 150 195, 135
+                           C 195, 115 192, 103 185, 97
+                           C 175, 87 144, 80 128, 80 Z" />
+
+                  <!-- Brain -->
+                  <circle id="organ-brain" class="body-organ brain active-organ" cx="120" cy="43" r="14" filter="url(#organ-glow)" />
+
+                  <!-- Trachea and Lungs -->
+                  <path id="organ-trachea" class="body-organ trachea" d="M 120, 80 L 120, 105" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+                  <!-- Left Lung -->
+                  <path id="organ-left-lung" class="body-organ lung left" d="M 115, 105 C 115, 92 95, 92 85, 107 C 78, 117 80, 147 95, 162 C 102, 167 112, 162 115, 147 Z" />
+                  <!-- Right Lung -->
+                  <path id="organ-right-lung" class="body-organ lung right" d="M 125, 105 C 125, 92 145, 92 155, 107 C 162, 117 160, 147 145, 162 C 138, 167 128, 162 125, 147 Z" />
+
+                  <!-- Heart -->
+                  <path id="organ-heart" class="body-organ heart active-organ" d="M 120, 125 C 116, 120 110, 120 108, 125 C 106, 130 112, 137 120, 145 C 128, 137 134, 130 132, 125 C 130, 120 124, 120 120, 125 Z" filter="url(#organ-glow)" />
+
+                  <!-- Kidneys -->
+                  <path id="organ-left-kidney" class="body-organ kidney left" d="M 96, 215 C 90, 215 87, 222 87, 230 C 87, 238 90, 245 96, 245 C 99, 245 99, 238 97, 230 C 99, 222 99, 215 96, 215 Z" />
+                  <path id="organ-right-kidney" class="body-organ kidney right" d="M 144, 215 C 150, 215 153, 222 153, 230 C 153, 238 150, 245 144, 245 C 141, 245 141, 238 143, 230 C 141, 222 141, 215 144, 215 Z" />
+
+                  <!-- Ureters -->
+                  <path class="body-organ ureter left" d="M 97, 232 Q 108, 255 114, 280" stroke="#f472b6" stroke-width="2" fill="none" opacity="0.4" />
+                  <path class="body-organ ureter right" d="M 143, 232 Q 132, 255 126, 280" stroke="#f472b6" stroke-width="2" fill="none" opacity="0.4" />
+
+                  <!-- Bladder -->
+                  <path id="organ-bladder" class="body-organ bladder" d="M 120, 278 C 114, 278 110, 282 110, 288 C 110, 294 114, 298 120, 298 C 126, 298 130, 294 130, 288 C 130, 282 126, 278 120, 278 Z" />
+
+                  <!-- Urine Stream -->
+                  <line id="urethra-stream" x1="120" y1="298" x2="120" y2="330" stroke="#ffd000" stroke-width="3" stroke-linecap="round" stroke-dasharray="4" style="display: none;" />
+                </svg>
+                
+                <!-- CO2 Breath Emission particles anchor -->
+                <div class="breath-anchor" id="breath-anchor"></div>
+              </div>
+
+              <!-- Organ System Status Details -->
+              <div class="symptom-dashboard">
+                <div class="organ-status-card" id="status-card-brain">
+                  <span class="organ-icon">🧠</span>
+                  <div class="status-info">
+                    <strong>대뇌 및 신경계</strong>
+                    <p id="brain-desc">정상: 의식이 명료하고 안정적입니다.</p>
+                  </div>
+                </div>
+                
+                <div class="organ-status-card" id="status-card-lungs">
+                  <span class="organ-icon">🫁</span>
+                  <div class="status-info">
+                    <strong>호흡계 (폐)</strong>
+                    <p id="lung-desc">정상 호흡수 (12~20회/분)</p>
+                  </div>
+                </div>
+
+                <div class="organ-status-card" id="status-card-kidneys">
+                  <span class="organ-icon">🧫</span>
+                  <div class="status-info">
+                    <strong>비뇨기계 (신장)</strong>
+                    <p id="kidney-desc">정상: 수소 이온 및 수분을 완만히 필터링합니다.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lower Control Panel -->
+          <article class="dashboard-panel panel-full controls-card">
+            <div class="controls-grid">
+              
+              <!-- Left control: Substance intake -->
+              <div class="control-box">
+                <h4>음식 및 물질 섭취 (대사 조절)</h4>
+                <p class="control-subtext">체내에 물질을 흡수시켜 혈액 농도와 산성을 변형합니다.</p>
+                <div class="intake-buttons">
+                  <button class="food-btn acid" id="btn-lemon">
+                    <span class="icon">🍋</span>
+                    <span class="label">레몬 (산성/고삼투압)</span>
+                  </button>
+                  <button class="food-btn salt" id="btn-saltwater">
+                    <span class="icon">🧂</span>
+                    <span class="label">소금물 (중성/고삼투압)</span>
+                  </button>
+                  <button class="food-btn water" id="btn-water">
+                    <span class="icon">💧</span>
+                    <span class="label">물 (중성/저삼투압)</span>
+                  </button>
+                  <button class="food-btn antacid" id="btn-antacid">
+                    <span class="icon">💊</span>
+                    <span class="label">제산제 (염기성/고삼투압)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right control: Respiratory slider and presets -->
+              <div class="control-box">
+                <h4>체내 이산화탄소 분압 (호흡 조절)</h4>
+                <div class="co2-slider-header">
+                  <span class="control-subtext">슬라이더를 움직여 호흡을 조절해보세요. (정상: 35~45 mmHg)</span>
+                  <span class="co2-value-badge"><span id="co2-display">40</span> mmHg</span>
+                </div>
+                
+                <div class="slider-container">
+                  <span class="slider-lbl">과호흡 (CO₂ 낮춤)</span>
+                  <input type="range" id="co2-slider" min="20" max="60" value="40" step="1">
+                  <span class="slider-lbl">저호흡 (CO₂ 쌓임)</span>
+                </div>
+                
+                <div class="preset-buttons">
+                  <button class="btn btn-secondary" id="btn-hyper">과호흡 유발</button>
+                  <button class="btn btn-primary" id="btn-reset">정상 상태 복귀</button>
+                  <button class="btn btn-secondary" id="btn-hypo">저호흡 유발</button>
+                </div>
+              </div>
+              
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Theory View -->
+      <section id="view-theory" class="tab-content hidden-view">
+        <article class="theory-card">
+          <h3>생명과학 완벽 정리: 혈액의 항상성 유지 원리</h3>
+          
+          <div class="theory-section">
+            <h4>1. 혈액의 pH 완충 작용 (탄산 완충계)</h4>
+            <p>우리 몸의 혈액은 약염기성 범위인 <strong>pH 7.35 ~ 7.45</strong>의 좁은 창을 완벽하게 유지해야 합니다. 이를 위해 외부에서 산성이나 염기성 물질이 흡수되더라도 pH 급변을 막아내는 <strong>완충계</strong>가 작동하며, 대표적인 완충 작용이 <strong>탄산 완충계</strong>입니다.</p>
+            <div class="theory-equation">
+              CO₂ + H₂O ⇌ H₂CO₃ (탄산) ⇌ H⁺ (수소 이온) + HCO₃⁻ (탄산수소 이온)
+            </div>
+            <ul>
+              <li><strong>체내에 산(H⁺)이 유입되는 경우:</strong> 르 샤틀리에의 원리에 의해 평형이 <strong>역반응(왼쪽)</strong>으로 이동하여 H⁺가 HCO₃⁻와 결합해 물(H₂O)과 이산화탄소(CO₂)로 전환됩니다. 이에 따라 과잉 유입된 H⁺가 제거되며 pH 감소가 방지됩니다.</li>
+              <li><strong>체내에 염기(OH⁻)가 유입되는 경우:</strong> OH⁻가 H⁺와 중화 반응하여 물을 만듦에 따라 H⁺가 감소하게 됩니다. 이 때 화학 평형이 <strong>정반응(오른쪽)</strong>으로 우세하게 이동하여 탄산(H₂CO₃)이 H⁺를 해리하여 pH 증가를 방어합니다.</li>
+            </ul>
+          </div>
+
+          <div class="theory-section">
+            <h4>2. 삼투압과 적혈구 형태의 변화</h4>
+            <p>세포막은 물 분자는 자유롭게 통과시키지만 용질은 차단하는 반투과성 막입니다. 적혈구를 둘러싼 혈장 농도가 변화하면 **삼투현상(Osmosis)**에 의해 물이 세포 안팎으로 이동하여 적혈구의 부피가 변화합니다.</p>
+            <div class="theory-grid">
+              <div class="theory-subcard">
+                <h5>고삼투압 상태 (고장액)</h5>
+                <p>소금물이나 과량의 전해질 섭취 등으로 혈액의 농도가 높아지면, 물이 적혈구 내부에서 외부 농도가 높은 혈장으로 빠져나갑니다. 이로 인해 적혈구가 쪼그라들고 가장자리에 가시 모양의 돌기가 생기는 **'찌그러짐(Crenation)'** 현상이 나타납니다.</p>
+              </div>
+              <div class="theory-subcard">
+                <h5>등장액 상태 (정상)</h5>
+                <p>정상적인 혈액 농도로, 세포 내부와 외부의 농도가 같아 물의 드나듦이 동적 평형을 이룹니다. 적혈구는 고유의 아름다운 **원반형(Biconcave Disc)** 구조를 온전히 유지합니다.</p>
+              </div>
+              <div class="theory-subcard">
+                <h5>저삼투압 상태 (저장액)</h5>
+                <p>순수한 물을 지나치게 섭취하는 등 혈액 농도가 낮아지면, 상대적으로 농도가 높은 적혈구 내부로 물이 급격히 유입됩니다. 이로 인해 세포가 탱탱하게 팽창하며 결국 한계에 달해 터지는 **'용혈(Hemolysis)'** 위험이 발생합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="theory-section">
+            <h4>3. 호흡을 통한 항상성 조절 (폐의 역할)</h4>
+            <p>체내에 유산산소 운동(젖산 생성)이나 기타 산성 물질 유입으로 혈액 pH가 저하되면, 연수의 호흡 중추가 이를 감지하여 **호흡수와 깊이를 즉각적으로 늘립니다(과호흡 유도)**. 
+            폐를 통해 CO₂ 배출이 비정상적으로 가속화되면 혈중 [CO₂]가 크게 감소하므로 평형 반응식은 **왼쪽(역반응)**으로 치우치게 되며, 이에 따라 H⁺가 급격히 HCO₃⁻와 반응하여 소모되므로 혈액의 pH를 정상(7.4)으로 빠르게 복구시킵니다.</p>
+          </div>
+
+          <div class="theory-section">
+            <h4>4. 신장을 통한 항상성 조절 (콩팥의 역할)</h4>
+            <p>호흡에 의한 pH 조절이 수분 내에 즉시 일어난다면, 신장은 수 시간에서 수 일에 걸쳐 보다 근본적이고 강력하게 대사성 항상성을 조절합니다.
+            체내에 완충계의 역량을 초과하는 **과잉 산(H⁺)이 축적되는 경우**, 신장의 세뇨관에서는 H⁺를 적극적으로 **여과 및 분비하여 소변으로 외부 배출**시킵니다. 동시에 필수적인 알칼리 성분인 탄산수소 이온(HCO₃⁻)의 재흡수를 촉진하여 혈액 내에 유지함으로써 신체 pH를 일정하게 보존합니다.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Quiz View -->
+      <section id="view-quiz" class="tab-content hidden-view">
+        <article class="quiz-card">
+          <div id="quiz-intro">
+            <h3>혈액 pH 및 항상성 평가 퀴즈</h3>
+            <p>고등학교 화학 I, 생명과학 I 수능 연계 개념을 바탕으로 설계된 퀴즈입니다. 호흡 조절과 삼투 변화에 관한 지식을 점검해 보세요.</p>
+            <button class="btn btn-primary" id="btn-start-quiz" style="margin-top: 20px;">퀴즈 시작</button>
+          </div>
+
+          <div id="quiz-question-container" class="hidden-view">
+            <div class="quiz-progress" id="quiz-progress">문제 1 / 5</div>
+            <h4 class="quiz-question" id="quiz-question-text">질문 내용이 여기에 표시됩니다.</h4>
+            <div class="quiz-options" id="quiz-options-container">
+              <!-- Options dynamically generated -->
+            </div>
+            <button class="btn btn-primary" id="btn-submit-answer" disabled style="margin-top: 20px; width: 100%;">정답 확인</button>
+          </div>
+
+          <div id="quiz-feedback-container" class="hidden-view">
+            <div class="feedback-badge" id="quiz-feedback-badge">정답입니다!</div>
+            <p class="feedback-explanation" id="quiz-feedback-explanation">해설이 여기에 표시됩니다.</p>
+            <button class="btn btn-primary" id="btn-next-question" style="margin-top: 20px; width: 100%;">다음 문제</button>
+          </div>
+
+          <div id="quiz-result-container" class="hidden-view">
+            <h3>퀴즈 완료!</h3>
+            <div class="result-score" id="quiz-result-score">5 / 5 문제 정답</div>
+            <p id="quiz-result-comment">훌륭합니다! 혈액 완충 작용과 삼투압에 따른 적혈구 반응, 신체 항상성 복구 메커니즘을 완벽히 마스터하셨습니다.</p>
+            <button class="btn btn-primary" id="btn-restart-quiz" style="margin-top: 20px;">다시 풀기</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
